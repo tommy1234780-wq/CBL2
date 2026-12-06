@@ -25,7 +25,7 @@
   <link rel="canonical" href="https://cblcbl.netlify.app/%E8%B3%BD%E7%A8%8B%E6%88%B0%E7%B8%BE%E8%A1%A8.html">
   <link rel="icon" href="assets/cbl-pwa-icon.png">
   <link rel="stylesheet" href="assets/season3-site.css?v=20261122-release">
-  <link rel="stylesheet" href="assets/season3-schedule.css?v=20261122-release">
+  <link rel="stylesheet" href="assets/season3-schedule.css?v=20261201-h2h">
   <link rel="stylesheet" href="assets/team-archive/archive.css?v=20261122-release">
   <link rel="stylesheet" href="assets/standings-brand.css?v=20261122-release">
   <link rel="stylesheet" href="assets/black-hole-energy.css?v=20261122-release">
@@ -131,6 +131,9 @@
             <span data-overview-updated>賽程最後更新</span>
             <span>本總覽與詳細賽程使用同一份官方資料。</span>
           </div>
+          <div class="schedule-artwork-links">
+            <a href="assets/season3-first-half-schedule-20261109.webp?v=20261201-schedule" target="_blank" rel="noopener">查看上半季賽程圖</a>
+          </div>
         </div>
         <div class="overview-list" data-overview-list></div>
         <noscript><div class="schedule-empty">請啟用 JavaScript 以瀏覽上半季總賽程。</div></noscript>
@@ -155,6 +158,10 @@
             <div><span>資料更新</span><strong data-standings-updated>賽季開始後更新</strong></div>
           </div>
           <div class="standings-board" data-standings-board aria-live="polite"></div>
+          <details class="head-to-head" data-head-to-head>
+            <summary data-head-to-head-title>上半季組內對戰比分</summary>
+            <div class="head-to-head-body" data-head-to-head-body></div>
+          </details>
           <noscript><div class="schedule-empty">請啟用 JavaScript 以瀏覽第三屆分組戰績。</div></noscript>
         </div>
       </section>
@@ -178,10 +185,11 @@
     }
   </script>
   <script src="assets/season3-data.js?v=20261122-release"></script>
-  <script src="assets/season3-schedule-data.js?v=20261122-release"></script>
-  <script src="assets/season3-results-data.js?v=20261122-release"></script>
+  <script src="assets/season3-schedule-data.js?v=20261201-schedule"></script>
+  <script src="assets/season3-results-data.js?v=20261205-league"></script>
   <script src="assets/standings-view.js?v=20261122-release"></script>
-  <script src="assets/season3-schedule.js?v=20261122-release"></script>
+  <script src="assets/head-to-head-data.js?v=20261205-league"></script>
+  <script src="assets/season3-schedule.js?v=20261201-h2h"></script>
   <script src="assets/season3-site.js?v=20261122-release"></script>
 </body>
 </html>

@@ -1,22 +1,27 @@
-const CACHE_NAME = "cbl-season-3-v38-schedule-push-v4-20261126";
+const CACHE_NAME = "cbl-season-3-v42-20261205-league";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./assets/season3-site.css",
+  "./assets/season3-release.css?v=20261122-release",
   "./assets/season3-home.css?v=20261110-preseason",
   "./assets/pwa.css?v=20261126-push-v3",
   "./assets/season3-site.js",
   "./assets/season3-data.js?v=20261014-main1",
-  "./assets/season3-home-data.js?v=20261110-preseason",
-  "./assets/season3-schedule-data.js?v=20261112-schedule",
-  "./assets/season3-results-data.js?v=20261014-results1",
-  "./assets/content.js?v=20261123-weekly-fix",
+  "./assets/season3-data.js?v=20261122-release",
+  "./assets/season3-home-data.js?v=20261130-results",
+  "./assets/season3-schedule-data.js?v=20261201-schedule",
+  "./assets/season3-results-data.js?v=20261205-league",
+  "./assets/content.js?v=20261130-results",
+  "./assets/reports/weekly-2026-12-05.webp",
   "./assets/pwa.js?v=20261126-push-v3",
   "./數據統計.html",
-  "./assets/player-data-center.css?v=20261110-preseason",
-  "./assets/player-data-contrast.css",
-  "./assets/player-data-shell.js?v=20261110-preseason",
+  "./assets/player-data-center.css?v=20261122-release",
+  "./assets/player-data-contrast.css?v=20261122-release",
+  "./assets/season3-site.css?v=20261122-release",
+  "./assets/season3-site.js?v=20261122-release",
+  "./assets/player-data-shell.js?v=20261205-league",
   "./assets/data/player-stats.json"
 ];
 
@@ -49,7 +54,6 @@ self.addEventListener("fetch", (event) => {
     path.endsWith("/assets/season3-first-half-schedule-20261109.webp") ||
     path.endsWith("/assets/season3-opening-schedule-20261121.webp")
   );
-
   if (isDocument || isFreshAsset || isUnversionedScheduleImage) {
     event.respondWith(networkFirst(event.request, isDocument));
     return;

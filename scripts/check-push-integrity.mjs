@@ -47,11 +47,7 @@ try {
     checks.push(`${manifestPath}: integrity must cover the three official source files`);
   }
   for (const file of sources) {
-    // Git publishes LF bytes; Windows checkouts may materialize the same blob with CRLF.
-    const source = read(file);
-    const rawHash = createHash('sha256').update(source).digest('hex');
-    const lfHash = createHash('sha256').update(source.toString('utf8').replace(/\r\n/g, '\n')).digest('hex');
-    if (rawHash !== integrity?.[file] && lfHash !== integrity?.[file]) {
+    if (createHash('sha256').update(read(file)).digest('hex') !== integrity?.[file]) {
       checks.push(`${file}: contents do not match the schedule manifest`);
     }
   }

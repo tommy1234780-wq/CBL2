@@ -566,6 +566,71 @@ a.game-team:focus-visible strong {
   gap: 22px;
 }
 
+.schedule-artwork-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.schedule-artwork-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #ead9ad;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.head-to-head {
+  margin-top: 24px;
+  border-block: 1px solid var(--division-border, #445064);
+}
+
+.head-to-head summary {
+  padding: 12px 4px;
+  min-height: 44px;
+  color: var(--division-accent, #ead9ad);
+  line-height: 1.55;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.head-to-head summary:focus-visible {
+  outline: 2px solid var(--division-accent, #ead9ad);
+  outline-offset: 3px;
+}
+
+.head-to-head-body {
+  padding: 0 4px 18px;
+  color: var(--division-muted, #c6cfdb);
+}
+
+.head-to-head-body p {
+  margin: 0 0 8px;
+  font-size: .86rem;
+}
+
+.head-to-head-art {
+  display: block;
+  width: min(100%, 720px);
+  margin: 14px auto 0;
+  text-align: center;
+}
+
+.head-to-head-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.head-to-head-art span {
+  display: inline-block;
+  padding: 12px 6px;
+  color: var(--division-accent, #ead9ad);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .overview-heading h2 {
   margin: 7px 0 0;
   color: #fff;

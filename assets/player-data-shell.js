@@ -364,7 +364,7 @@
       const summaries = summaryKeys.filter(Boolean).map((key) => `<div class="mobile-summary-stat"><span>${escapeHtml(displayLabel(key))}</span><b>${escapeHtml(row[key] ?? "")}</b></div>`).join("");
       const detailHeaders = dataset.headers.filter((header) => header !== keys.update && header !== keys.id && header !== keys.name && header !== keys.team && header !== keys.season && header !== primary && !summaryKeys.includes(header));
       const details = detailHeaders.map((header) => `<div class="detail-stat"><span>${escapeHtml(displayLabel(header))}</span><b>${escapeHtml(row[header] ?? "")}</b></div>`).join("");
-      const primaryValue = hitter ? formatRate(row[primary]) : (row[primary] || "0.00");
+      const primaryValue = formatRate(row[primary], hitter ? 3 : 2);
       const openLabel = state.career ? "查看歷屆與完整數據" : "查看生涯與完整數據";
       const division = row[keys.division] && row[keys.division] !== "不分組" && row[keys.division] !== "歷屆" ? ` · ${row[keys.division]}` : "";
       return `<article class="mobile-player-card" data-mobile-index="${index}">
@@ -654,9 +654,9 @@
     return `${innings}.${outs}`;
   }
 
-  function formatRate(value) {
+  function formatRate(value, decimals = 3) {
     const number = Number.parseFloat(value);
-    return Number.isFinite(number) ? number.toFixed(3) : (value || "0.000");
+    return Number.isFinite(number) ? number.toFixed(decimals) : "-";
   }
 
   function formatUpdatedTime(value) {

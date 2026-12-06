@@ -22,6 +22,9 @@
   const standingsStatus = document.querySelector("[data-standings-status]");
   const standingsGames = document.querySelector("[data-standings-games]");
   const standingsUpdated = document.querySelector("[data-standings-updated]");
+  const headToHead = document.querySelector("[data-head-to-head]");
+  const headToHeadTitle = headToHead?.querySelector("[data-head-to-head-title]");
+  const headToHeadBody = headToHead?.querySelector("[data-head-to-head-body]");
   const updatedRoot = document.querySelector("[data-schedule-updated]");
   const noticeRoot = document.querySelector("[data-schedule-notice]");
 
@@ -45,12 +48,20 @@
   const availableMonths = [...new Set(schedule.games.map((game) => game.date.slice(0, 7)))].sort();
   let activeOverviewMonth = availableMonths.includes(query.get("month")) ? query.get("month") : "all";
   const requestedWeek = /^\d{4}-\d{2}-\d{2}$/.test(query.get("week") || "") ? query.get("week") : "";
+  const relocatedWeek = requestedWeek && !schedule.games.some((game) => game.date === requestedWeek)
+    ? results.scheduleChanges?.find((change) => change.previousDate === requestedWeek && schedule.games.some((game) => game.date === change.date))
+    : null;
+  if (relocatedWeek) {
+    const url = new URL(location.href);
+    url.searchParams.set("week", relocatedWeek.date);
+    history.replaceState(history.state, "", url);
+  }
   const latestResultDate = schedule.games
     .filter((game) => ["完賽", "沒收"].includes(results.gameResults?.[game.id]?.status))
     .map((game) => game.date)
     .sort()
     .pop() || "";
-  let focusDate = requestedWeek || (query.get("result") === "latest" ? latestResultDate : "");
+  let focusDate = relocatedWeek?.date || requestedWeek || (query.get("result") === "latest" ? latestResultDate : "");
 
   const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (character) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -58,6 +69,19 @@
 
   const getTeam = (id) => league.teams.find((team) => team.id === id) || null;
   const getGameResult = (id) => results.gameResults?.[id] || null;
+
+  function renderScheduleChange(change) {
+    const artwork = (change.artwork || []).filter((item) =>
+      /^assets\/schedules\/\d{4}-\d{2}(?:-\d{2})?\.webp\?v=\d{8}-schedule$/.test(item.url)
+    );
+    const links = artwork.map((item) =>
+      `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener">${escapeHtml(item.label)}</a>`
+    ).join("");
+    return `<details class="schedule-change-record"${change === relocatedWeek ? " open" : ""}>
+      <summary>${escapeHtml(change.publishedAt)} 更新紀錄｜${escapeHtml(change.title)}</summary>
+      <p>${escapeHtml(change.detail)}</p>${links ? `<div class="schedule-artwork-links">${links}</div>` : ""}
+    </details>`;
+  }
 
   function populateTeamSelect() {
     const options = ["<option value=''>全部球隊</option>"];
@@ -190,7 +214,7 @@
               <time id="date-${escapeHtml(date)}" datetime="${escapeHtml(date)}">${escapeHtml(dateText)}<span>${escapeHtml(weekday)}</span></time>
               <p>${dateGames.length} 場賽事 · ${escapeHtml(dateGames[0].venue)}</p>
             </header>
-            ${(results.scheduleChanges || []).filter(change => change.date === date).map(change => `<details class="schedule-change-record"><summary>${escapeHtml(change.publishedAt)} 更新紀錄｜${escapeHtml(change.title)}</summary><p>${escapeHtml(change.detail)}</p></details>`).join("")}
+            ${(results.scheduleChanges || []).filter(change => change.date === date).map(renderScheduleChange).join("")}
             <div class="schedule-games-grid">${dateGames.map(renderGame).join("")}</div>
           </section>`;
       }).join("");
@@ -332,6 +356,62 @@
     entry.href = destination.href;
   }
 
+  function renderHeadToHead() {
+    if (!headToHeadTitle || !headToHeadBody) return;
+    const group = league.divisions[activeStandingsDivision].name;
+    headToHeadTitle.textContent = `上半季組內對戰比分｜${group}`;
+    if (headToHeadBody.dataset.division !== activeStandingsDivision) {
+      headToHeadBody.replaceChildren();
+      headToHeadBody.dataset.division = activeStandingsDivision;
+    }
+    if (!headToHead.open || headToHeadBody.childElementCount) return;
+
+    const artwork = window.CBL_SEASON3_HEAD_TO_HEAD?.[activeStandingsDivision];
+    const games = schedule.games.filter(game => game.division === activeStandingsDivision &&
+      ["完賽", "沒收"].includes(getGameResult(game.id)?.status));
+    const records = new Map((artwork?.games || []).map(game => [game.id, game]));
+    const current = artwork && games.length > 0 && records.size === games.length && games.every(game => {
+      const record = records.get(game.id);
+      const result = getGameResult(game.id);
+      return record?.date === game.date && record.away === game.away && record.home === game.home &&
+        record.awayScore === result.awayScore && record.homeScore === result.homeScore;
+    });
+    if (!current) {
+      const message = document.createElement("p");
+      message.textContent = games.length ? "本組對戰比分表更新中。各場比分請見詳細賽程。" : "本組上半季尚無已確認的組內賽果。";
+      headToHeadBody.append(message);
+      return;
+    }
+
+    const caption = document.createElement("p");
+    caption.textContent = `截至 ${formatDateParts(artwork.through).dateText} · ${games.length} 場已確認組內賽果（不含跨組交流）`;
+    const legend = document.createElement("p");
+    legend.textContent = "比分按左側球隊：上方球隊顯示；尚無確認比分的對戰標為「未賽」。";
+    const link = document.createElement("a");
+    link.className = "head-to-head-art";
+    link.href = artwork.url;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.setAttribute("aria-label", `放大查看${group}上半季組內對戰比分表`);
+    const image = document.createElement("img");
+    image.width = artwork.width;
+    image.height = artwork.height;
+    image.decoding = "async";
+    image.alt = `${group}上半季組內對戰比分表`;
+    image.addEventListener("error", () => {
+      const message = document.createElement("p");
+      message.textContent = "比分表圖片暫時無法載入；各場比分仍可在詳細賽程查詢。";
+      link.replaceWith(message);
+    }, { once: true });
+    const label = document.createElement("span");
+    label.textContent = "放大查看比分表";
+    link.append(image, label);
+    headToHeadBody.append(caption, legend, link);
+    image.src = artwork.url;
+  }
+
+  headToHead?.addEventListener("toggle", renderHeadToHead);
+
   function renderStandings() {
     standingsButtons.forEach((button) => {
       button.setAttribute("aria-pressed", String(button.dataset.standingsDivision === activeStandingsDivision));
@@ -363,6 +443,7 @@
 
     standingsBoard.closest(".standings-shell").dataset.division = activeStandingsDivision;
     standingsBoard.innerHTML = window.CBL_STANDINGS_VIEW(activeStandingsDivision, rows);
+    renderHeadToHead();
   }
 
   function setView(view, updateUrl) {

@@ -13,7 +13,6 @@
   const decimals = Number(body.dataset.decimals || 0);
   const minimum = Number(body.dataset.minimum || 0);
   const minimumAliases = (body.dataset.minimumAliases || "").split("|").filter(Boolean);
-  const useSecondaryTiebreak = body.dataset.secondaryTiebreak !== "false";
   const ruleText = body.dataset.rule || "第三屆例行賽官方成績";
   const season = "第三屆";
   let currentGroup = "A組";
@@ -52,7 +51,7 @@
   }
 
   function findKey(headers, aliases, fallback) {
-    return aliases.map((alias) => headers.find((header) => header.includes(alias))).find(Boolean) || fallback;
+    return aliases.map((alias) => headers.find((header) => header === alias) || headers.find((header) => header.includes(alias))).find(Boolean) || fallback;
   }
 
   function normalizeGroup(value) {
@@ -63,7 +62,9 @@
   }
 
   function numeric(value, fallback) {
-    const result = Number.parseFloat(String(value || "").replace(/%|,/g, ""));
+    const text = String(value ?? "").trim();
+    if (!text) return fallback;
+    const result = Number(text.replace(/%|,/g, ""));
     return Number.isFinite(result) ? result : fallback;
   }
 
@@ -84,7 +85,7 @@
 
   function podiumCard(player, position) {
     if (!player) {
-      return `<article class="podium-card rank-${position} is-empty"><span class="podium-position">第 ${position} 名</span><strong class="podium-name">尚待產生</strong><span class="podium-empty">第三屆正式成績發布後自動顯示</span></article>`;
+      return `<article class="podium-card rank-${position} is-empty"><span class="podium-position">第 ${position} 名</span><strong class="podium-name">尚待產生</strong><span class="podium-empty">本組尚無更多排名</span></article>`;
     }
     return `<article class="podium-card rank-${position}">
       <span class="team-logo-medallion"><img src="${teamLogo(player.__team)}" alt="${escapeHtml(player.__team)} LOGO"></span>
@@ -144,9 +145,9 @@
         ...row,
         __player: row[playerKey] || "未登錄",
         __team: row[teamKey] || "未登錄球隊",
-        __value: numeric(row[metricKey], sortDirection === "asc" ? Number.POSITIVE_INFINITY : 0),
+        __value: numeric(row[metricKey], Number.NaN),
         __secondary: secondaryKey ? row[secondaryKey] : "-",
-        __minimum: minimumKey ? numeric(row[minimumKey], 0) : Number.POSITIVE_INFINITY
+        __minimum: numeric(minimumKey ? row[minimumKey] : null, 0)
       }))
       .filter((row) => Number.isFinite(row.__value) && row.__minimum >= minimum);
 
@@ -154,13 +155,14 @@
     rows.sort((a, b) => {
       const difference = sortDirection === "asc" ? a.__value - b.__value : b.__value - a.__value;
       if (difference) return difference;
-      if (useSecondaryTiebreak) return numeric(b.__secondary, 0) - numeric(a.__secondary, 0);
       return String(a.__player).localeCompare(String(b.__player), "zh-Hant");
     });
-    rows = rankRows(rows).slice(0, 10);
+    rows = rankRows(rows).filter((row) => row.__rank <= 10);
 
     if (!rows.length) {
-      showEmpty(`${currentGroup === "A組" ? "黑洞組" : "恆星組"}尚無符合資格的成績`, "正式成績達到入選標準後，排行榜將自動產生。");
+      const group = currentGroup === "A組" ? "黑洞組" : "恆星組";
+      showEmpty(minimum ? `${group}尚無球員達標` : `${group}尚無可排名的紀錄`,
+        minimum ? ruleText : "本組有正式紀錄後顯示排名。");
       return;
     }
     $("#ranking-podium").hidden = false;
@@ -189,10 +191,11 @@
       if (!dataset || !Array.isArray(dataset.rows) || !Array.isArray(dataset.headers)) throw new Error("官網正式資料格式不完整");
       cachedRows = dataset.rows;
       cachedHeaders = dataset.headers;
-      const updatedAt = officialData.meta?.generatedAt ? new Date(officialData.meta.generatedAt) : null;
-      $("#ranking-updated").textContent = updatedAt && !Number.isNaN(updatedAt.getTime())
-        ? `資料更新：${new Intl.DateTimeFormat("zh-TW", { year: "numeric", month: "2-digit", day: "2-digit" }).format(updatedAt)}`
-        : "依聯盟公告更新";
+      const through = officialData.meta?.season3Through;
+      $("#ranking-updated").textContent = through ? `成績截至 ${through.replaceAll("-", "/")}` : "依聯盟公告更新";
+      const status = $(".ranking-status");
+      const note = window.CBL_SEASON3_RESULTS?.personalDataStatus?.description;
+      if (through && status && note) status.textContent = note + "最終名次以聯盟公告為準。";
       render();
     } catch (error) {
       console.error("CBL leaderboard load failed", error);

@@ -1,13 +1,10 @@
-(function () {
-  "use strict";
-
-  window.CBL_SEASON3_RESULTS = {
+window.CBL_SEASON3_RESULTS = {
   "season": 3,
   "phase": "first-half",
   "state": "active",
-  "sourceUpdatedAt": "2026-11-22",
-  "standingsUpdatedAt": "2026-11-21",
-  "confirmedGames": 3,
+  "sourceUpdatedAt": "2026-12-05",
+  "standingsUpdatedAt": "2026-12-05",
+  "confirmedGames": 9,
   "gameResults": {
     "S3-005": {
       "status": "完賽",
@@ -26,110 +23,158 @@
       "awayScore": 17,
       "homeScore": 13,
       "confirmedAt": "2026-11-21"
+    },
+    "S3-007": {
+      "status": "完賽",
+      "awayScore": 2,
+      "homeScore": 1,
+      "confirmedAt": "2026-11-28"
+    },
+    "S3-014": {
+      "status": "完賽",
+      "awayScore": 14,
+      "homeScore": 4,
+      "confirmedAt": "2026-11-28"
+    },
+    "S3-009": {
+      "status": "完賽",
+      "awayScore": 4,
+      "homeScore": 10,
+      "confirmedAt": "2026-11-28"
+    },
+    "S3-010": {
+      "status": "完賽",
+      "awayScore": 14,
+      "homeScore": 6,
+      "confirmedAt": "2026-12-05"
+    },
+    "S3-012": {
+      "status": "完賽",
+      "awayScore": 6,
+      "homeScore": 8,
+      "confirmedAt": "2026-12-05"
+    },
+    "S3-011": {
+      "status": "完賽",
+      "awayScore": 2,
+      "homeScore": 35,
+      "confirmedAt": "2026-12-05"
     }
   },
   "standings": {
     "crossover": [],
     "black-hole": [
       {
-        "teamId": "good-chill",
+        "teamId": "hell-angels",
         "rank": 1,
+        "played": 2,
+        "wins": 2,
+        "draws": 0,
+        "losses": 0,
+        "points": 4,
+        "scored": 16,
+        "allowed": 7,
+        "difference": 9,
+        "winningPercentage": 1.0,
+        "ratio": 3.2857142857142856,
+        "ratioHighest": false,
+        "recent": [
+          "勝",
+          "勝"
+        ]
+      },
+      {
+        "teamId": "jtron",
+        "rank": 2,
         "played": 1,
         "wins": 1,
         "draws": 0,
         "losses": 0,
         "points": 2,
-        "scored": 17,
-        "allowed": 13,
-        "difference": 4,
+        "scored": 8,
+        "allowed": 6,
+        "difference": 2,
         "winningPercentage": 1.0,
-        "ratio": 2.3076923076923075,
+        "ratio": 2.3333333333333335,
         "ratioHighest": false,
         "recent": [
           "勝"
         ]
       },
       {
+        "teamId": "tcw",
+        "rank": 3,
+        "played": 1,
+        "wins": 1,
+        "draws": 0,
+        "losses": 0,
+        "points": 2,
+        "scored": 10,
+        "allowed": 4,
+        "difference": 6,
+        "winningPercentage": 1.0,
+        "ratio": 3.5,
+        "ratioHighest": false,
+        "recent": [
+          "勝"
+        ]
+      },
+      {
+        "teamId": "good-chill",
+        "rank": 4,
+        "played": 2,
+        "wins": 1,
+        "draws": 0,
+        "losses": 1,
+        "points": 2,
+        "scored": 23,
+        "allowed": 21,
+        "difference": 2,
+        "winningPercentage": 0.5,
+        "ratio": 2.0952380952380953,
+        "ratioHighest": false,
+        "recent": [
+          "敗",
+          "勝"
+        ]
+      },
+      {
         "teamId": "jf-sport",
-        "rank": 2,
+        "rank": 5,
+        "played": 3,
+        "wins": 0,
+        "draws": 0,
+        "losses": 3,
+        "points": 0,
+        "scored": 23,
+        "allowed": 41,
+        "difference": -18,
+        "winningPercentage": 0.0,
+        "ratio": 1.5609756097560976,
+        "ratioHighest": false,
+        "recent": [
+          "敗",
+          "敗",
+          "敗"
+        ]
+      },
+      {
+        "teamId": "anmu-tech",
+        "rank": 6,
         "played": 1,
         "wins": 0,
         "draws": 0,
         "losses": 1,
         "points": 0,
-        "scored": 13,
-        "allowed": 17,
-        "difference": -4,
+        "scored": 1,
+        "allowed": 2,
+        "difference": -1,
         "winningPercentage": 0.0,
-        "ratio": 1.7647058823529411,
+        "ratio": 1.5,
         "ratioHighest": false,
         "recent": [
           "敗"
         ]
-      },
-      {
-        "teamId": "tcw",
-        "rank": null,
-        "played": 0,
-        "wins": 0,
-        "draws": 0,
-        "losses": 0,
-        "points": 0,
-        "scored": 0,
-        "allowed": 0,
-        "difference": 0,
-        "winningPercentage": null,
-        "ratio": null,
-        "ratioHighest": false,
-        "recent": []
-      },
-      {
-        "teamId": "hell-angels",
-        "rank": null,
-        "played": 0,
-        "wins": 0,
-        "draws": 0,
-        "losses": 0,
-        "points": 0,
-        "scored": 0,
-        "allowed": 0,
-        "difference": 0,
-        "winningPercentage": null,
-        "ratio": null,
-        "ratioHighest": false,
-        "recent": []
-      },
-      {
-        "teamId": "anmu-tech",
-        "rank": null,
-        "played": 0,
-        "wins": 0,
-        "draws": 0,
-        "losses": 0,
-        "points": 0,
-        "scored": 0,
-        "allowed": 0,
-        "difference": 0,
-        "winningPercentage": null,
-        "ratio": null,
-        "ratioHighest": false,
-        "recent": []
-      },
-      {
-        "teamId": "jtron",
-        "rank": null,
-        "played": 0,
-        "wins": 0,
-        "draws": 0,
-        "losses": 0,
-        "points": 0,
-        "scored": 0,
-        "allowed": 0,
-        "difference": 0,
-        "winningPercentage": null,
-        "ratio": null,
-        "ratioHighest": false,
-        "recent": []
       }
     ],
     "stellar": [
@@ -152,8 +197,45 @@
         ]
       },
       {
-        "teamId": "chungyi",
+        "teamId": "nomads",
         "rank": 2,
+        "played": 1,
+        "wins": 1,
+        "draws": 0,
+        "losses": 0,
+        "points": 2,
+        "scored": 14,
+        "allowed": 4,
+        "difference": 10,
+        "winningPercentage": 1.0,
+        "ratio": 4.5,
+        "ratioHighest": false,
+        "recent": [
+          "勝"
+        ]
+      },
+      {
+        "teamId": "taichung-social",
+        "rank": 3,
+        "played": 2,
+        "wins": 1,
+        "draws": 0,
+        "losses": 1,
+        "points": 2,
+        "scored": 40,
+        "allowed": 16,
+        "difference": 24,
+        "winningPercentage": 0.5,
+        "ratio": 3.5,
+        "ratioHighest": false,
+        "recent": [
+          "勝",
+          "敗"
+        ]
+      },
+      {
+        "teamId": "chungyi",
+        "rank": 4,
         "played": 1,
         "wins": 1,
         "draws": 0,
@@ -171,71 +253,40 @@
       },
       {
         "teamId": "rakuten",
-        "rank": 3,
-        "played": 1,
+        "rank": 5,
+        "played": 2,
         "wins": 0,
         "draws": 0,
-        "losses": 1,
+        "losses": 2,
         "points": 0,
-        "scored": 5,
-        "allowed": 11,
-        "difference": -6,
+        "scored": 9,
+        "allowed": 25,
+        "difference": -16,
         "winningPercentage": 0.0,
-        "ratio": 1.4545454545454546,
+        "ratio": 1.36,
         "ratioHighest": false,
         "recent": [
-          "敗"
-        ]
-      },
-      {
-        "teamId": "taichung-social",
-        "rank": 4,
-        "played": 1,
-        "wins": 0,
-        "draws": 0,
-        "losses": 1,
-        "points": 0,
-        "scored": 5,
-        "allowed": 14,
-        "difference": -9,
-        "winningPercentage": 0.0,
-        "ratio": 1.3571428571428572,
-        "ratioHighest": false,
-        "recent": [
+          "敗",
           "敗"
         ]
       },
       {
         "teamId": "ngu",
-        "rank": null,
-        "played": 0,
+        "rank": 6,
+        "played": 1,
         "wins": 0,
         "draws": 0,
-        "losses": 0,
+        "losses": 1,
         "points": 0,
-        "scored": 0,
-        "allowed": 0,
-        "difference": 0,
-        "winningPercentage": null,
-        "ratio": null,
+        "scored": 2,
+        "allowed": 35,
+        "difference": -33,
+        "winningPercentage": 0.0,
+        "ratio": 1.0571428571428572,
         "ratioHighest": false,
-        "recent": []
-      },
-      {
-        "teamId": "nomads",
-        "rank": null,
-        "played": 0,
-        "wins": 0,
-        "draws": 0,
-        "losses": 0,
-        "points": 0,
-        "scored": 0,
-        "allowed": 0,
-        "difference": 0,
-        "winningPercentage": null,
-        "ratio": null,
-        "ratioHighest": false,
-        "recent": []
+        "recent": [
+          "敗"
+        ]
       }
     ]
   },
@@ -247,17 +298,18 @@
     "note": "同分時依聯盟規章比較；待裁定名次以聯盟正式公告為準。"
   },
   "weeklyReport": {
-    "date": "2026-11-21",
-    "url": "assets/reports/weekly-2026-11-21.png?v=20261122-release",
+    "date": "2026-12-05",
+    "url": "assets/reports/weekly-2026-12-05.webp",
     "width": 1080,
     "height": 1350,
-    "alt": "CBL 第三屆 11/21 週六三場合刊賽果戰報"
+    "alt": "CBL 第三屆 12/05 週六三場合刊賽果戰報"
   },
   "personalDataStatus": {
+    "through": "2026-11-28",
     "pendingDates": [
-      "2026-11-21"
+      "2026-12-05"
     ],
-    "description": "11/21 個人成績尚未公布；可先查詢既有歷屆紀錄。"
+    "description": "第三屆個人成績統計至 11/28，依紀錄組已入庫資料，部分數據仍在覆核。12/05 個人成績尚未公布。"
   },
   "scheduleChanges": [
     {
@@ -265,7 +317,23 @@
       "date": "2026-11-21",
       "title": "11/21 前兩場對調",
       "detail": "08:00 改為創邑對樂天，10:50 改為台中社會人對安穆壞壞熊；13:40 好CHILL對聚福運動不變。日期、球場與場次 ID 不變。"
+    },
+    {
+      "publishedAt": "2026/12/01",
+      "date": "2027-01-30",
+      "previousDate": "2027-01-09",
+      "title": "1/9 三場改期至 1/30",
+      "detail": "原訂 2027/1/9 的三場移至 2027/1/30（六）。開賽時間、對戰、客主順序及大肚溪 A 球場均不變。",
+      "artwork": [
+        {
+          "label": "查看 1 月賽程圖",
+          "url": "assets/schedules/2027-01.webp?v=20261201-schedule"
+        },
+        {
+          "label": "查看 1/30 賽程圖",
+          "url": "assets/schedules/2027-01-30.webp?v=20261201-schedule"
+        }
+      ]
     }
   ]
 };
-})();
