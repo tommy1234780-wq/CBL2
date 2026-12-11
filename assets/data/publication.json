@@ -7,11 +7,9 @@
     "alt": "CBL 第三屆 12/05 週六三場合刊賽果戰報"
   },
   "personalDataStatus": {
-    "through": "2026-11-28",
-    "pendingDates": [
-      "2026-12-05"
-    ],
-    "description": "第三屆個人成績統計至 11/28，依紀錄組已入庫資料，部分數據仍在覆核。12/05 個人成績尚未公布。"
+    "through": "2026-12-05",
+    "pendingDates": [],
+    "description": "第三屆個人成績統計至 12/05，已收錄當日三場。"
   },
   "scheduleChanges": [
     {

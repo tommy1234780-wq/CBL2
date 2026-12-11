@@ -244,13 +244,27 @@
   function populateFilters() {
     const dataset = currentDataset();
     const { keys } = dataset;
-    const teams = unique(dataset.originalRows.map((row) => row[keys.team]).filter(Boolean)).sort((a, b) => a.localeCompare(b, "zh-Hant"));
     const seasons = unique(dataset.originalRows.map((row) => row[keys.season]).filter(Boolean)).sort((a, b) => compareSeason(b, a));
-    elements.team.innerHTML = '<option value="">全部球隊</option>' + teams.map((team) => `<option value="${escapeAttr(team)}">${escapeHtml(team)}</option>`).join("");
     elements.season.innerHTML = '<option value="">全部屆數</option>' + seasons.map((season) => `<option value="${escapeAttr(season)}">${escapeHtml(season)}</option>`).join("");
     elements.team.value = "";
     elements.season.value = seasons[0] || "";
+    populateTeamFilter();
     elements.updated.textContent = dataset.updateText;
+  }
+
+  function rowsInScope(dataset) {
+    if (state.career) return dataset.careerRows;
+    const season = elements.season.value;
+    return season ? dataset.originalRows.filter((row) => row[dataset.keys.season] === season) : dataset.originalRows;
+  }
+
+  function populateTeamFilter() {
+    const dataset = currentDataset();
+    const selected = elements.team.value;
+    const teams = unique(rowsInScope(dataset).map((row) => row[dataset.keys.team]).filter(Boolean))
+      .sort((a, b) => a.localeCompare(b, "zh-Hant"));
+    elements.team.replaceChildren(new Option("全部球隊", ""), ...teams.map((team) => new Option(team, team)));
+    elements.team.value = teams.includes(selected) ? selected : "";
   }
 
   function render() {
@@ -270,18 +284,15 @@
   function filteredRows() {
     const dataset = currentDataset();
     const { keys } = dataset;
-    const source = state.career ? dataset.careerRows : dataset.originalRows;
     const keyword = elements.search.value.trim().toLowerCase();
     const team = elements.team.value;
-    const season = elements.season.value;
-    const rows = source.filter((row) => {
+    const rows = rowsInScope(dataset).filter((row) => {
       const nameValue = String(row[keys.name] || "").toLowerCase();
       const aliasValue = String(row[keys.aliases] || "").toLowerCase();
       const idValue = String(row[keys.id] || "").toLowerCase();
       const teamValue = String(row[keys.team] || "").toLowerCase();
       return (!keyword || nameValue.includes(keyword) || aliasValue.includes(keyword) || idValue.includes(keyword) || teamValue.includes(keyword)) &&
-        (!team || row[keys.team] === team) &&
-        (state.career || !season || row[keys.season] === season);
+        (!team || row[keys.team] === team);
     });
 
     if (state.sortKey && state.sortOrder !== "none") {
@@ -415,11 +426,15 @@
       activateType(state.type);
     });
     elements.team.addEventListener("change", resetProfileAndRender);
-    elements.season.addEventListener("change", resetProfileAndRender);
+    elements.season.addEventListener("change", () => {
+      populateTeamFilter();
+      resetProfileAndRender();
+    });
     elements.reset.addEventListener("click", () => {
       elements.search.value = "";
       elements.team.value = "";
       elements.season.value = elements.season.options[1]?.value || "";
+      populateTeamFilter();
       state.selectedProfile = "";
       render();
     });
@@ -431,6 +446,7 @@
       state.sortOrder = "none";
       elements.season.disabled = state.career;
       elements.career.textContent = state.career ? "返回賽季成績" : "查看生涯成績";
+      populateTeamFilter();
       render();
     });
 
