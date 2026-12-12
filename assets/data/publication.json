@@ -1,15 +1,17 @@
 {
   "weeklyReport": {
-    "date": "2026-12-05",
-    "url": "assets/reports/weekly-2026-12-05.webp",
+    "date": "2026-12-12",
+    "url": "assets/reports/weekly-current.webp?v=2026-12-12-ee0b4730b4",
     "width": 1080,
     "height": 1350,
-    "alt": "CBL 第三屆 12/05 週六三場合刊賽果戰報"
+    "alt": "CBL 第三屆 12/12 週六三場合刊賽果戰報"
   },
   "personalDataStatus": {
     "through": "2026-12-05",
-    "pendingDates": [],
-    "description": "第三屆個人成績統計至 12/05，已收錄當日三場。"
+    "pendingDates": [
+      "2026-12-12"
+    ],
+    "description": "第三屆個人成績統計至 12/05，12/12 個人成績尚未公布。"
   },
   "scheduleChanges": [
     {

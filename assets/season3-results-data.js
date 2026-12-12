@@ -2,9 +2,9 @@ window.CBL_SEASON3_RESULTS = {
   "season": 3,
   "phase": "first-half",
   "state": "active",
-  "sourceUpdatedAt": "2026-12-05",
-  "standingsUpdatedAt": "2026-12-05",
-  "confirmedGames": 9,
+  "sourceUpdatedAt": "2026-12-12",
+  "standingsUpdatedAt": "2026-12-12",
+  "confirmedGames": 12,
   "gameResults": {
     "S3-005": {
       "status": "完賽",
@@ -59,24 +59,42 @@ window.CBL_SEASON3_RESULTS = {
       "awayScore": 2,
       "homeScore": 35,
       "confirmedAt": "2026-12-05"
+    },
+    "S3-013": {
+      "status": "完賽",
+      "awayScore": 5,
+      "homeScore": 1,
+      "confirmedAt": "2026-12-12"
+    },
+    "S3-015": {
+      "status": "完賽",
+      "awayScore": 15,
+      "homeScore": 5,
+      "confirmedAt": "2026-12-12"
+    },
+    "S3-008": {
+      "status": "完賽",
+      "awayScore": 9,
+      "homeScore": 22,
+      "confirmedAt": "2026-12-12"
     }
   },
   "standings": {
     "crossover": [],
     "black-hole": [
       {
-        "teamId": "hell-angels",
+        "teamId": "jtron",
         "rank": 1,
         "played": 2,
         "wins": 2,
         "draws": 0,
         "losses": 0,
         "points": 4,
-        "scored": 16,
+        "scored": 13,
         "allowed": 7,
-        "difference": 9,
-        "winningPercentage": 1,
-        "ratio": 3.2857142857142856,
+        "difference": 6,
+        "winningPercentage": 1.0,
+        "ratio": 2.857142857142857,
         "ratioHighest": false,
         "recent": [
           "勝",
@@ -84,56 +102,60 @@ window.CBL_SEASON3_RESULTS = {
         ]
       },
       {
-        "teamId": "jtron",
+        "teamId": "tcw",
         "rank": 2,
-        "played": 1,
-        "wins": 1,
+        "played": 2,
+        "wins": 2,
         "draws": 0,
         "losses": 0,
-        "points": 2,
-        "scored": 8,
-        "allowed": 6,
-        "difference": 2,
-        "winningPercentage": 1,
-        "ratio": 2.3333333333333335,
+        "points": 4,
+        "scored": 25,
+        "allowed": 9,
+        "difference": 16,
+        "winningPercentage": 1.0,
+        "ratio": 3.7777777777777777,
         "ratioHighest": false,
         "recent": [
+          "勝",
           "勝"
         ]
       },
       {
-        "teamId": "tcw",
+        "teamId": "hell-angels",
         "rank": 3,
-        "played": 1,
-        "wins": 1,
+        "played": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 0,
-        "points": 2,
-        "scored": 10,
-        "allowed": 4,
-        "difference": 6,
-        "winningPercentage": 1,
-        "ratio": 3.5,
+        "losses": 1,
+        "points": 4,
+        "scored": 17,
+        "allowed": 12,
+        "difference": 5,
+        "winningPercentage": 0.6666666666666666,
+        "ratio": 2.4166666666666665,
         "ratioHighest": false,
         "recent": [
+          "敗",
+          "勝",
           "勝"
         ]
       },
       {
         "teamId": "good-chill",
         "rank": 4,
-        "played": 2,
+        "played": 3,
         "wins": 1,
         "draws": 0,
-        "losses": 1,
+        "losses": 2,
         "points": 2,
-        "scored": 23,
-        "allowed": 21,
-        "difference": 2,
-        "winningPercentage": 0.5,
-        "ratio": 2.0952380952380953,
+        "scored": 28,
+        "allowed": 36,
+        "difference": -8,
+        "winningPercentage": 0.3333333333333333,
+        "ratio": 1.7777777777777777,
         "ratioHighest": false,
         "recent": [
+          "敗",
           "敗",
           "勝"
         ]
@@ -149,7 +171,7 @@ window.CBL_SEASON3_RESULTS = {
         "scored": 23,
         "allowed": 41,
         "difference": -18,
-        "winningPercentage": 0,
+        "winningPercentage": 0.0,
         "ratio": 1.5609756097560976,
         "ratioHighest": false,
         "recent": [
@@ -169,7 +191,7 @@ window.CBL_SEASON3_RESULTS = {
         "scored": 1,
         "allowed": 2,
         "difference": -1,
-        "winningPercentage": 0,
+        "winningPercentage": 0.0,
         "ratio": 1.5,
         "ratioHighest": false,
         "recent": [
@@ -179,26 +201,8 @@ window.CBL_SEASON3_RESULTS = {
     ],
     "stellar": [
       {
-        "teamId": "bad-bears",
-        "rank": 1,
-        "played": 1,
-        "wins": 1,
-        "draws": 0,
-        "losses": 0,
-        "points": 2,
-        "scored": 14,
-        "allowed": 5,
-        "difference": 9,
-        "winningPercentage": 1,
-        "ratio": 3.8,
-        "ratioHighest": false,
-        "recent": [
-          "勝"
-        ]
-      },
-      {
         "teamId": "nomads",
-        "rank": 2,
+        "rank": 1,
         "played": 1,
         "wins": 1,
         "draws": 0,
@@ -207,7 +211,7 @@ window.CBL_SEASON3_RESULTS = {
         "scored": 14,
         "allowed": 4,
         "difference": 10,
-        "winningPercentage": 1,
+        "winningPercentage": 1.0,
         "ratio": 4.5,
         "ratioHighest": false,
         "recent": [
@@ -215,8 +219,44 @@ window.CBL_SEASON3_RESULTS = {
         ]
       },
       {
-        "teamId": "taichung-social",
+        "teamId": "bad-bears",
+        "rank": 2,
+        "played": 1,
+        "wins": 1,
+        "draws": 0,
+        "losses": 0,
+        "points": 2,
+        "scored": 14,
+        "allowed": 5,
+        "difference": 9,
+        "winningPercentage": 1.0,
+        "ratio": 3.8,
+        "ratioHighest": false,
+        "recent": [
+          "勝"
+        ]
+      },
+      {
+        "teamId": "chungyi",
         "rank": 3,
+        "played": 1,
+        "wins": 1,
+        "draws": 0,
+        "losses": 0,
+        "points": 2,
+        "scored": 11,
+        "allowed": 5,
+        "difference": 6,
+        "winningPercentage": 1.0,
+        "ratio": 3.2,
+        "ratioHighest": false,
+        "recent": [
+          "勝"
+        ]
+      },
+      {
+        "teamId": "taichung-social",
+        "rank": 4,
         "played": 2,
         "wins": 1,
         "draws": 0,
@@ -234,38 +274,21 @@ window.CBL_SEASON3_RESULTS = {
         ]
       },
       {
-        "teamId": "chungyi",
-        "rank": 4,
-        "played": 1,
-        "wins": 1,
-        "draws": 0,
-        "losses": 0,
-        "points": 2,
-        "scored": 11,
-        "allowed": 5,
-        "difference": 6,
-        "winningPercentage": 1,
-        "ratio": 3.2,
-        "ratioHighest": false,
-        "recent": [
-          "勝"
-        ]
-      },
-      {
         "teamId": "rakuten",
         "rank": 5,
-        "played": 2,
-        "wins": 0,
+        "played": 3,
+        "wins": 1,
         "draws": 0,
         "losses": 2,
-        "points": 0,
-        "scored": 9,
-        "allowed": 25,
-        "difference": -16,
-        "winningPercentage": 0,
-        "ratio": 1.36,
+        "points": 2,
+        "scored": 31,
+        "allowed": 34,
+        "difference": -3,
+        "winningPercentage": 0.3333333333333333,
+        "ratio": 1.911764705882353,
         "ratioHighest": false,
         "recent": [
+          "勝",
           "敗",
           "敗"
         ]
@@ -273,18 +296,19 @@ window.CBL_SEASON3_RESULTS = {
       {
         "teamId": "ngu",
         "rank": 6,
-        "played": 1,
+        "played": 2,
         "wins": 0,
         "draws": 0,
-        "losses": 1,
+        "losses": 2,
         "points": 0,
-        "scored": 2,
-        "allowed": 35,
-        "difference": -33,
-        "winningPercentage": 0,
-        "ratio": 1.0571428571428572,
+        "scored": 11,
+        "allowed": 57,
+        "difference": -46,
+        "winningPercentage": 0.0,
+        "ratio": 1.1929824561403508,
         "ratioHighest": false,
         "recent": [
+          "敗",
           "敗"
         ]
       }
@@ -298,16 +322,18 @@ window.CBL_SEASON3_RESULTS = {
     "note": "同分時依聯盟規章比較；待裁定名次以聯盟正式公告為準。"
   },
   "weeklyReport": {
-    "date": "2026-12-05",
-    "url": "assets/reports/weekly-2026-12-05.webp",
+    "date": "2026-12-12",
+    "url": "assets/reports/weekly-current.webp?v=2026-12-12-ee0b4730b4",
     "width": 1080,
     "height": 1350,
-    "alt": "CBL 第三屆 12/05 週六三場合刊賽果戰報"
+    "alt": "CBL 第三屆 12/12 週六三場合刊賽果戰報"
   },
   "personalDataStatus": {
     "through": "2026-12-05",
-    "pendingDates": [],
-    "description": "第三屆個人成績統計至 12/05，已收錄當日三場。"
+    "pendingDates": [
+      "2026-12-12"
+    ],
+    "description": "第三屆個人成績統計至 12/05，12/12 個人成績尚未公布。"
   },
   "scheduleChanges": [
     {
