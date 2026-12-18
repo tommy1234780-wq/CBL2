@@ -93,7 +93,7 @@ window.CBL_SEASON3_RESULTS = {
         "scored": 13,
         "allowed": 7,
         "difference": 6,
-        "winningPercentage": 1.0,
+        "winningPercentage": 1,
         "ratio": 2.857142857142857,
         "ratioHighest": false,
         "recent": [
@@ -112,7 +112,7 @@ window.CBL_SEASON3_RESULTS = {
         "scored": 25,
         "allowed": 9,
         "difference": 16,
-        "winningPercentage": 1.0,
+        "winningPercentage": 1,
         "ratio": 3.7777777777777777,
         "ratioHighest": false,
         "recent": [
@@ -171,7 +171,7 @@ window.CBL_SEASON3_RESULTS = {
         "scored": 23,
         "allowed": 41,
         "difference": -18,
-        "winningPercentage": 0.0,
+        "winningPercentage": 0,
         "ratio": 1.5609756097560976,
         "ratioHighest": false,
         "recent": [
@@ -191,7 +191,7 @@ window.CBL_SEASON3_RESULTS = {
         "scored": 1,
         "allowed": 2,
         "difference": -1,
-        "winningPercentage": 0.0,
+        "winningPercentage": 0,
         "ratio": 1.5,
         "ratioHighest": false,
         "recent": [
@@ -211,7 +211,7 @@ window.CBL_SEASON3_RESULTS = {
         "scored": 14,
         "allowed": 4,
         "difference": 10,
-        "winningPercentage": 1.0,
+        "winningPercentage": 1,
         "ratio": 4.5,
         "ratioHighest": false,
         "recent": [
@@ -229,7 +229,7 @@ window.CBL_SEASON3_RESULTS = {
         "scored": 14,
         "allowed": 5,
         "difference": 9,
-        "winningPercentage": 1.0,
+        "winningPercentage": 1,
         "ratio": 3.8,
         "ratioHighest": false,
         "recent": [
@@ -247,7 +247,7 @@ window.CBL_SEASON3_RESULTS = {
         "scored": 11,
         "allowed": 5,
         "difference": 6,
-        "winningPercentage": 1.0,
+        "winningPercentage": 1,
         "ratio": 3.2,
         "ratioHighest": false,
         "recent": [
@@ -304,7 +304,7 @@ window.CBL_SEASON3_RESULTS = {
         "scored": 11,
         "allowed": 57,
         "difference": -46,
-        "winningPercentage": 0.0,
+        "winningPercentage": 0,
         "ratio": 1.1929824561403508,
         "ratioHighest": false,
         "recent": [
@@ -329,11 +329,9 @@ window.CBL_SEASON3_RESULTS = {
     "alt": "CBL 第三屆 12/12 週六三場合刊賽果戰報"
   },
   "personalDataStatus": {
-    "through": "2026-12-05",
-    "pendingDates": [
-      "2026-12-12"
-    ],
-    "description": "第三屆個人成績統計至 12/05，12/12 個人成績尚未公布。"
+    "through": "2026-12-12",
+    "pendingDates": [],
+    "description": "第三屆個人成績統計至 12/12，已收錄 12 場例行賽。"
   },
   "scheduleChanges": [
     {
