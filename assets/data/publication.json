@@ -1,15 +1,17 @@
 {
   "weeklyReport": {
-    "date": "2026-12-12",
-    "url": "assets/reports/weekly-current.webp?v=2026-12-12-ee0b4730b4",
+    "date": "2026-12-19",
+    "url": "assets/reports/weekly-current.webp?v=2026-12-19-7de6aa246a",
     "width": 1080,
     "height": 1350,
-    "alt": "CBL 第三屆 12/12 週六三場合刊賽果戰報"
+    "alt": "CBL 第三屆 12/19 週六賽果戰報：兩場完賽、一場延期"
   },
   "personalDataStatus": {
     "through": "2026-12-12",
-    "pendingDates": [],
-    "description": "第三屆個人成績統計至 12/12，已收錄 12 場例行賽。"
+    "pendingDates": [
+      "2026-12-19"
+    ],
+    "description": "第三屆個人成績統計至 12/12，已收錄 12 場例行賽。12/19 個人成績尚未公布。"
   },
   "scheduleChanges": [
     {
@@ -34,6 +36,12 @@
           "url": "assets/schedules/2027-01-30.webp?v=20261201-schedule"
         }
       ]
+    },
+    {
+      "publishedAt": "2026/12/19",
+      "date": "2026-12-19",
+      "title": "12/19 13:40 場次因雨延期",
+      "detail": "S3-018 台中社會人（客）對創邑（主）因雨延期，補賽日期另行公告。不計比分及戰績。"
     }
   ]
 }

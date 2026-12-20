@@ -1,7 +1,7 @@
 window.CBL_SEASON3_HEAD_TO_HEAD = {
   "black-hole": {
-    "through": "2026-12-12",
-    "url": "assets/reports/head-to-head/black-hole-current.webp?v=2026-12-12-148eb80557",
+    "through": "2026-12-19",
+    "url": "assets/reports/head-to-head/black-hole-current.webp?v=2026-12-19-55fd363a60",
     "width": 1080,
     "height": 1350,
     "games": [
@@ -60,12 +60,20 @@ window.CBL_SEASON3_HEAD_TO_HEAD = {
         "home": "good-chill",
         "awayScore": 15,
         "homeScore": 5
+      },
+      {
+        "id": "S3-017",
+        "date": "2026-12-19",
+        "away": "jf-sport",
+        "home": "anmu-tech",
+        "awayScore": 9,
+        "homeScore": 3
       }
     ]
   },
   "stellar": {
-    "through": "2026-12-12",
-    "url": "assets/reports/head-to-head/stellar-current.webp?v=2026-12-12-9adbfcf58d",
+    "through": "2026-12-19",
+    "url": "assets/reports/head-to-head/stellar-current.webp?v=2026-12-19-cbfacce055",
     "width": 1080,
     "height": 1350,
     "games": [
@@ -108,6 +116,14 @@ window.CBL_SEASON3_HEAD_TO_HEAD = {
         "home": "rakuten",
         "awayScore": 9,
         "homeScore": 22
+      },
+      {
+        "id": "S3-016",
+        "date": "2026-12-19",
+        "away": "nomads",
+        "home": "bad-bears",
+        "awayScore": 12,
+        "homeScore": 1
       }
     ]
   }

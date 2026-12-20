@@ -1,4 +1,4 @@
-const CACHE_NAME = "cbl-season-3-v47-20261212-player-stats";
+const CACHE_NAME = "cbl-season-3-v48-20261219-results";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -12,9 +12,9 @@ const APP_SHELL = [
   "./assets/season3-data.js?v=20261122-release",
   "./assets/season3-home-data.js?v=20261130-results",
   "./assets/season3-schedule-data.js?v=20261201-schedule",
-  "./assets/season3-results-data.js?v=20261212-player-stats",
+  "./assets/season3-results-data.js?v=20261219-results",
   "./assets/content.js?v=20261130-results",
-  "./assets/reports/weekly-current.webp?v=2026-12-12-ee0b4730b4",
+  "./assets/reports/weekly-current.webp?v=2026-12-19-7de6aa246a",
   "./assets/pwa.js?v=20261126-push-v3",
   "./數據統計.html",
   "./assets/player-data-center.css?v=20261122-release",
